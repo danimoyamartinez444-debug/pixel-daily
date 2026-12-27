@@ -130,40 +130,50 @@ function lanzarConfeti() {
 }
 
 
-/* FIGURAS ANIMADAS DEL FONDO */
-
-const figuras = [
-  "🐱", "🐸", "🦊", "🐼",
-  "⭐", "✦", "🎮", "💎",
-  "🍄", "🌙", "🪐", "🎲",
-  "🐢", "🦋", "☁️", "🔮"
-];
-
-const fondo = document.getElementById("fondoAnimado");
-
-for (let i = 0; i < 65; i++) {
-  const figura = document.createElement("span");
-  figura.className = "falling-item";
-
-  figura.textContent =
-    figuras[Math.floor(Math.random() * figuras.length)];
-
-  figura.style.left = Math.random() * 100 + "%";
-  figura.style.animationDuration =
-    (5 + Math.random() * 7) + "s";
-  figura.style.animationDelay =
-    (-Math.random() * 12) + "s";
-  figura.style.fontSize =
-    (16 + Math.random() * 17) + "px";
-
-  fondo.appendChild(figura);
+// Fondo decorativo con pocos elementos y sin actividad si se reduce el movimiento.
+function iniciarFondoAnimado() {
+  const fondo = document.getElementById("fondoAnimado");
+  if (!fondo || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const figuras = ["✦", "◆", "☁", "★", "●", "✧"];
+  for (let i = 0; i < 14; i++) {
+    const figura = document.createElement("span");
+    figura.className = "falling-item";
+    figura.textContent = figuras[i % figuras.length];
+    figura.style.left = (i * 7.1 + 1) + "%";
+    figura.style.animationDuration = (14 + i % 5 * 2) + "s";
+    figura.style.animationDelay = (-i * 2.3) + "s";
+    figura.style.fontSize = (12 + i % 4 * 3) + "px";
+    fondo.appendChild(figura);
+  }
 }
+
+iniciarFondoAnimado();
 
 /* PARTIDAS */
 const configuracion = {
   normal: { intentos: 5, pistas: 2, tamaños: [8, 15, 30, 65, 150, 300], nombre: "MODO NORMAL" },
   dificil: { intentos: 3, pistas: 0, tamaños: [5, 15, 60, 300], nombre: "MODO DIFÍCIL" }
 };
+// Todas las vistas comparten el mismo documento y el estado de la partida.
+function mostrarPantalla(id) {
+  for (const vista of ["inicio", "seleccion", "juego", "coleccion", "calendario", "estadisticas", "reglas"]) {
+    elemento(vista).classList.remove("active");
+  }
+  elemento(id).classList.add("active");
+  if (window.pixelNavegacion) window.pixelNavegacion.registrar(id);
+}
+
+function irASeccion(id) {
+  if (!["inicio", "seleccion", "coleccion", "calendario", "estadisticas", "reglas"].includes(id)) return;
+  if (elemento("juego").classList.contains("active")) volverInicio();
+  if (id === "coleccion") return abrirColeccion();
+  if (id === "calendario") return abrirCalendario();
+  if (id === "inicio" || id === "estadisticas" || id === "seleccion") actualizarInicio();
+  mostrarPantalla(id);
+  const titulo = { inicio: "tituloInicio", seleccion: "tituloSeleccion", estadisticas: "tituloEstadisticas", reglas: "tituloReglas" }[id];
+  elemento(titulo).focus();
+  window.scrollTo?.(0, 0);
+}
 const elemento = id => document.getElementById(id);
 const canvas = elemento("lienzo");
 const ctx = canvas.getContext("2d");
@@ -340,8 +350,8 @@ function abrirPartida(datos, fecha, tipoPartida, nuevaRonda = false) {
   imagenActual = null;
   cancelAnimationFrame(animacion);
   const token = ++sesionImagen;
-  elemento("inicio").classList.remove("active");
-  elemento("juego").classList.add("active");
+  mostrarPantalla("juego");
+  window.scrollTo?.(0, 0);
   elemento("modoActual").textContent = (tipo === "diario" ? "DIARIO · " : "PRÁCTICA · ") +
     configuracion[partida.modo].nombre;
   elemento("modoActual").className = partida.modo === "dificil" ? "mode-label hard" : "mode-label";
@@ -460,8 +470,7 @@ function volverInicio() {
     sesionPractica.activa = false;
     guardarSesionPractica();
   }
-  elemento("juego").classList.remove("active");
-  elemento("inicio").classList.add("active");
+  mostrarPantalla("inicio");
   actualizarInicio();
 }
 

@@ -2,6 +2,14 @@
 
 Abre index.html en un navegador moderno o sirve la carpeta con un servidor HTTP estático. pixel.html redirige al juego principal.
 
+## Navegación y publicación
+
+La portada enlaza con la selección de partida, la guía, la colección, el calendario y las estadísticas. Las vistas comparten el mismo documento. Los fragmentos como `#jugar`, `#coleccion` y `#calendario` permiten usar el historial del navegador. Si se abre `#partida` sin una partida activa recuperable, se muestra la selección. Las partidas diarias se recuperan desde la selección del modo correspondiente.
+
+La interfaz utiliza HTML, CSS y JavaScript sin proceso de compilación. Para GitHub Pages, publica la raíz que contiene `index.html`, `css/`, `js/` e `images/`. Las rutas de recursos son relativas y `pixel.html` sigue redirigiendo a `index.html`. La dirección del sitio depende de la configuración existente de Pages.
+
+Para una vista local con Python instalado en Windows, ejecuta `py -m http.server 8000` desde la raíz y abre `http://localhost:8000/`.
+
 ## Catálogo
 
 Los lotes originales están en images/catalogo. js/catalogo-publicado.js conserva los registros y las versiones publicadas. El gato original se conserva para recuperar partidas anteriores al 26 de diciembre de 2026.
@@ -54,6 +62,9 @@ El juego actual no registra el tiempo de resolución.
     node tests/galeria-navegador.js
     node tests/calendario.js
     node tests/calendario-navegador.js
+    node tests/portal-navegador.js
+
+La prueba del portal comprueba las rutas, el historial, la recuperación de una partida, el ancho móvil y una publicación simulada bajo un subdirectorio. Requiere Edge y Node 22 o posterior. Para ejecutar las pruebas de navegador existentes sin sobrescribir las capturas guardadas, utiliza `node tests/ejecutar-navegador-sin-capturas.cjs` seguido de `navegador.js`, `galeria-navegador.js` o `calendario-navegador.js`.
 
 La segunda prueba necesita Chrome instalado en la ruta indicada en tests/navegador.js. Comprueba victorias, derrotas, continuación, recarga y vista móvil. Guarda capturas en tests. El servidor de prueba escucha solo en la dirección local.
 

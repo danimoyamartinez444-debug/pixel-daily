@@ -7,39 +7,51 @@
 <title>PIXEL DAILY</title>
 
 <link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/tema.css">
 </head>
 
 <body>
 
-<div class="falling-layer" id="fondoAnimado"></div>
+<a class="saltar-contenido" href="#contenido" onclick="event.preventDefault(); document.getElementById('contenido').focus()">Saltar al contenido</a>
+<div class="falling-layer" id="fondoAnimado" aria-hidden="true"></div>
 
 <header>
-  <div class="logo">PIXEL <span>DAILY</span></div>
-  <div class="header-tag">DAILY CHALLENGE</div>
+  <button class="logo" type="button" onclick="irASeccion('inicio')">PIXEL <span>DAILY</span></button>
+  <div class="header-tag">RETO DIARIO</div>
 </header>
 
-<section id="inicio" class="screen active">
-  <div class="home">
-
-    <div class="eyebrow">✦ EL RETO DE HOY ✦</div>
-
-    <button id="abrirColeccion" class="boton-coleccion" type="button" onclick="abrirColeccion()">🖼️ MI COLECCIÓN</button>
-    <button id="abrirCalendario" class="boton-calendario" type="button" onclick="abrirCalendario()">▦ CALENDARIO</button>
-
-    <h1>¿PUEDES <span>DESCUBRIRLO?</span></h1>
-
-    <p class="description">
-      Una imagen misteriosa. Pon a prueba tu mente.
-      Elige tu dificultad y descubre qué se esconde.
-    </p>
-
-    <div class="preview">
-      <div class="pixel-question">?</div>
-      <p>UNA IMAGEN · DOS DIFICULTADES</p>
+<main id="contenido" tabindex="-1">
+<section id="inicio" class="screen active" aria-labelledby="tituloInicio">
+  <div class="portada">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> RETO DIARIO · PIXEL ART</div>
+        <h1 id="tituloInicio" tabindex="-1">PIXEL <span>DAILY</span></h1>
+        <p class="hero-subtitle">¿Serás capaz de descubrir la imagen oculta? Cada día, un nuevo reto</p>
+        <button class="play-button" type="button" onclick="irASeccion('seleccion')"><span aria-hidden="true">▶</span> JUGAR AHORA</button>
+        <p class="hero-meta">RETO DIARIO UTC <span>◆</span> PRÁCTICA ILIMITADA</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="mystery-frame"><div class="mystery-grid"><div class="pixel-mark"></div></div></div>
+        <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✦</span>
+      </div>
     </div>
-
-    <!-- SELECCIÓN DE DIFICULTAD -->
-
+    <section class="explorar" aria-labelledby="tituloExplorar">
+      <div class="section-heading"><span class="eyebrow">EXPLORAR</span><h2 id="tituloExplorar">Tu centro de juego</h2></div>
+      <div class="accesos">
+        <button class="acceso" onclick="irASeccion('reglas')"><span class="access-icon" aria-hidden="true">?</span><strong>Cómo jugar</strong><small>Conoce las reglas</small><span class="access-arrow" aria-hidden="true">↗</span></button>
+        <button id="abrirColeccion" class="acceso" onclick="abrirColeccion()"><span class="access-icon" aria-hidden="true">▦</span><strong>Mi colección</strong><small>Revisa tus hallazgos</small><span class="access-arrow" aria-hidden="true">↗</span></button>
+        <button id="abrirCalendario" class="acceso" onclick="abrirCalendario()"><span class="access-icon" aria-hidden="true">▣</span><strong>Calendario</strong><small>Consulta tus días</small><span class="access-arrow" aria-hidden="true">↗</span></button>
+        <button class="acceso" onclick="irASeccion('estadisticas')"><span class="access-icon" aria-hidden="true">▥</span><strong>Estadísticas</strong><small>Consulta tu progreso</small><span class="access-arrow" aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </div>
+</section>
+<section id="seleccion" class="screen" aria-labelledby="tituloSeleccion">
+  <div class="subpagina">
+    <button class="back-button" onclick="irASeccion('inicio')">← VOLVER AL INICIO</button>
+    <div class="section-heading"><span class="eyebrow">PARTIDA</span><h1 id="tituloSeleccion" tabindex="-1">Elige tu reto</h1></div>
     <div class="modo-selector" aria-label="Tipo de partida">
       <button id="elegirDiario" type="button" aria-pressed="true" onclick="elegirTipo('diario')">RETO DIARIO</button>
       <button id="elegirPractica" type="button" aria-pressed="false" onclick="elegirTipo('practica')">PRÁCTICA</button>
@@ -79,12 +91,14 @@
       </div>
     </div>
 
-    <div class="features">
-      <div><span>◆</span> Dos dificultades</div>
-      <div><span>◆</span> Imagen pixelada</div>
-      <div><span>◆</span> ¡Pon a prueba tu mente!</div>
-    </div>
 
+  </div>
+</section>
+<section id="estadisticas" class="screen" aria-labelledby="tituloEstadisticas">
+  <div class="subpagina">
+    <button class="back-button" onclick="irASeccion('inicio')">← VOLVER AL INICIO</button>
+    <div class="section-heading"><span class="eyebrow">PROGRESO OFICIAL</span><h1 id="tituloEstadisticas" tabindex="-1">Estadísticas</h1></div>
+    <p id="avisoEstadisticas" role="status"></p>
     <!-- ESTADÍSTICAS INDEPENDIENTES -->
 
     <div class="stats-section">
@@ -100,6 +114,10 @@
           <div class="stat-card">
             <span id="normalVictorias">0</span>
             <p>VICTORIAS</p>
+          </div>
+          <div class="stat-card">
+            <span id="normalDerrotas">0</span>
+            <p>DERROTAS</p>
           </div>
           <div class="stat-card">
             <span id="normalPorcentaje">0%</span>
@@ -122,6 +140,10 @@
           <div class="stat-card">
             <span id="dificilVictorias">0</span>
             <p>VICTORIAS</p>
+          </div>
+          <div class="stat-card">
+            <span id="dificilDerrotas">0</span>
+            <p>DERROTAS</p>
           </div>
           <div class="stat-card">
             <span id="dificilPorcentaje">0%</span>
@@ -154,7 +176,22 @@
     </div>
 
   </div>
-  <footer>PIXEL DAILY © 2026</footer>
+</section>
+
+  </div>
+</section>
+<section id="reglas" class="screen" aria-labelledby="tituloReglas">
+  <div class="subpagina">
+    <button class="back-button" onclick="irASeccion('inicio')">← VOLVER AL INICIO</button>
+    <div class="section-heading"><span class="eyebrow">GUÍA DE JUEGO</span><h1 id="tituloReglas" tabindex="-1">Cómo jugar</h1></div>
+    <div class="reglas-grid">
+      <article><span>01</span><h2>Observa</h2><p>La imagen aparece pixelada. Fíjate en sus colores y formas.</p></article>
+      <article><span>02</span><h2>Responde</h2><p>Escribe lo que crees que aparece y pulsa Comprobar. Cada fallo revela más detalles.</p></article>
+      <article><span>03</span><h2>Descubre</h2><p>En normal tienes 5 intentos y 2 pistas. En difícil tienes 3 intentos y ninguna pista.</p></article>
+      <article><span>04</span><h2>Continúa</h2><p>El reto diario cambia a medianoche UTC. Puedes practicar y jugar rondas adicionales. Los aciertos desbloquean imágenes en tu colección.</p></article>
+    </div>
+    <button class="play-button" onclick="irASeccion('seleccion')">▶ JUGAR AHORA</button>
+  </div>
 </section>
 
 <section id="juego" class="screen">
@@ -221,12 +258,11 @@
 
     </div>
   </div>
-  <footer>PIXEL DAILY © 2026</footer>
 </section>
 
 <section id="coleccion" class="screen" aria-labelledby="tituloColeccion">
   <div class="galeria">
-    <button class="back-button" type="button" onclick="cerrarColeccion()">← VOLVER AL JUEGO</button>
+    <button class="back-button" type="button" onclick="cerrarColeccion()">← VOLVER AL INICIO</button>
     <div class="cabecera-coleccion">
       <div class="eyebrow">✦ GALERÍA ✦</div>
       <h1 id="tituloColeccion" tabindex="-1">MI <span>COLECCIÓN</span></h1>
@@ -257,12 +293,11 @@
       <button id="siguienteColeccion" type="button" onclick="cambiarPaginaColeccion(1)">Siguiente →</button>
     </nav>
   </div>
-  <footer>PIXEL DAILY © 2026</footer>
 </section>
 
 <section id="calendario" class="screen" aria-labelledby="tituloCalendario">
   <div class="calendario-contenido">
-    <button class="back-button" type="button" onclick="cerrarCalendario()">← VOLVER AL JUEGO</button>
+    <button class="back-button" type="button" onclick="cerrarCalendario()">← VOLVER AL INICIO</button>
     <div class="cabecera-calendario">
       <div class="eyebrow">✦ HISTORIAL ✦</div>
       <h1 id="tituloCalendario" tabindex="-1">CALEN<span>DARIO</span></h1>
@@ -291,9 +326,10 @@
     <section id="fichaCalendario" class="panel-calendario ficha-calendario" aria-live="polite" aria-label="Ficha del día"></section>
     <p id="avisoCalendario" class="nota-calendario" role="status"></p>
   </div>
-  <footer>PIXEL DAILY © 2026</footer>
 </section>
 
+</main>
+<footer>PIXEL DAILY © 2026</footer>
 <dialog id="fichaColeccion" aria-labelledby="nombreFicha">
   <div class="contenido-ficha">
     <img id="imagenFicha" alt="">
@@ -312,6 +348,7 @@
 <script src="js/juego.js"></script>
 <script src="js/galeria.js"></script>
 <script src="js/calendario.js"></script>
+<script src="js/navegacion.js"></script>
 
 </body>
 </html>

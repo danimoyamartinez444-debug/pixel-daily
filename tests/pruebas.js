@@ -270,3 +270,32 @@ diarioColeccion.nodo("respuesta").value = diarioColeccion.ejecutar("buscarAcerti
 diarioColeccion.ejecutar("comprobar()");
 assert.equal(Object.keys(JSON.parse(datosDiario.get("pixelDailyCollectionV1")).descubrimientos).length, 1);
 console.log("Colección: catálogo, filtros, aciertos, derrotas, rondas, persistencia y recuperación correctos.");
+
+// Los datos oficiales ilegibles permanecen intactos y no aparecen como ceros.
+const datosInvalidos = new Map([
+  ["pixelDailyOfficialV2", "{datos incompletos"],
+  ["pixelDailyStatsByMode", JSON.stringify({ normal: { partidas: 4 } })],
+  ["pixelDailyStreak", JSON.stringify({ actual: 2, mejor: 3, ultimoDia: "2026-12-25" })]
+]);
+const originalesInvalidos = new Map(datosInvalidos);
+const lecturaFallida = cargar(datosInvalidos, fechaRondas);
+assert.match(lecturaFallida.nodo("avisoEstadisticas").textContent, /No se pudieron leer/);
+for (const id of ["normalPartidas", "normalVictorias", "normalDerrotas",
+  "dificilPorcentaje", "rachaActual", "mejorRacha"]) {
+  assert.equal(lecturaFallida.nodo(id).textContent, "—");
+}
+assert.deepEqual(datosInvalidos, originalesInvalidos);
+
+// Una partida oficial anterior se recupera con sus intentos y pistas.
+const datosPrevios = new Map();
+let recuperada = cargar(datosPrevios, fechaRondas);
+recuperada.ejecutar("empezarJuego('normal'); usarPista()");
+recuperada.nodo("respuesta").value = "respuesta incorrecta";
+recuperada.ejecutar("comprobar()");
+const oficialPrevio = datosPrevios.get("pixelDailyOfficialV2");
+recuperada = cargar(datosPrevios, fechaRondas);
+recuperada.ejecutar("empezarJuego('normal')");
+assert.equal(recuperada.ejecutar("partida.restantes"), 4);
+assert.equal(recuperada.ejecutar("partida.pistasUsadas"), 1);
+assert.equal(datosPrevios.get("pixelDailyOfficialV2"), oficialPrevio);
+console.log("Recuperación: estadísticas ilegibles conservadas y partida oficial restaurada.");

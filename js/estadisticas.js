@@ -109,21 +109,24 @@ function registrarFinalOficial(estado, fecha, partida) {
 }
 
 function pintarEstadisticas(estado, hoy) {
+  document.getElementById("avisoEstadisticas").textContent = estado ? "" :
+    "No se pudieron leer las estadísticas oficiales. Los datos guardados se conservan.";
   for (const modo of ["normal", "dificil"]) {
     const datos = estado ? estado.estadisticas[modo] : estadisticasVacias();
     const valores = {
       Partidas: datos.partidas,
       Victorias: datos.victorias,
+      Derrotas: datos.partidas - datos.victorias,
       Porcentaje: (datos.partidas ? Math.round(datos.victorias / datos.partidas * 100) : 0) + "%",
       Promedio: datos.victorias ? (datos.intentosTotales / datos.victorias).toFixed(1) : "0"
     };
     for (const [nombre, valor] of Object.entries(valores)) {
-      document.getElementById(modo + nombre).textContent = valor;
+      document.getElementById(modo + nombre).textContent = estado ? valor : "—";
     }
   }
   const racha = estado ? estado.racha : rachaVacia();
   const distancia = racha.ultimoDia ? distanciaUTC(racha.ultimoDia, hoy) : 0;
   document.getElementById("rachaActual").textContent =
-    distancia > 1 || distancia < 0 ? 0 : racha.actual;
-  document.getElementById("mejorRacha").textContent = racha.mejor;
+    !estado ? "—" : distancia > 1 || distancia < 0 ? 0 : racha.actual;
+  document.getElementById("mejorRacha").textContent = estado ? racha.mejor : "—";
 }

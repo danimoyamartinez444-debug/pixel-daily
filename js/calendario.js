@@ -62,17 +62,14 @@ function abrirCalendario() {
   const hoy = fechaUTC();
   mesCalendario = hoy.slice(0, 7) + "-01";
   fechaSeleccionadaCalendario = hoy;
-  elemento("inicio").classList.remove("active");
-  elemento("calendario").classList.add("active");
+  mostrarPantalla("calendario");
   pintarCalendario();
   elemento("tituloCalendario").focus();
   window.scrollTo(0, 0);
 }
 
 function cerrarCalendario() {
-  elemento("calendario").classList.remove("active");
-  elemento("inicio").classList.add("active");
-  actualizarInicio();
+  irASeccion("inicio");
   elemento("abrirCalendario").focus();
   window.scrollTo(0, 0);
 }

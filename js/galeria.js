@@ -32,17 +32,14 @@ function abrirColeccion() {
   document.getElementById("filtroColeccion").value = "todas";
   document.getElementById("categoriaColeccion").value = "";
   document.getElementById("ordenColeccion").checked = false;
-  document.getElementById("inicio").classList.remove("active");
-  document.getElementById("coleccion").classList.add("active");
+  mostrarPantalla("coleccion");
   renderizarColeccion();
   document.getElementById("tituloColeccion").focus();
   window.scrollTo(0, 0);
 }
 
 function cerrarColeccion() {
-  document.getElementById("coleccion").classList.remove("active");
-  document.getElementById("inicio").classList.add("active");
-  actualizarInicio();
+  irASeccion("inicio");
   document.getElementById("abrirColeccion").focus();
   window.scrollTo(0, 0);
 }
