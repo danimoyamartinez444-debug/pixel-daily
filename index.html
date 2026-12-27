@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL DAILY</title>
+
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<div class="falling-layer" id="fondoAnimado"></div>
+
+<header>
+  <div class="logo">PIXEL <span>DAILY</span></div>
+  <div class="header-tag">DAILY CHALLENGE</div>
+</header>
+
+<section id="inicio" class="screen active">
+  <div class="home">
+
+    <div class="eyebrow">✦ EL RETO DE HOY ✦</div>
+
+    <button id="abrirColeccion" class="boton-coleccion" type="button" onclick="abrirColeccion()">🖼️ MI COLECCIÓN</button>
+    <button id="abrirCalendario" class="boton-calendario" type="button" onclick="abrirCalendario()">▦ CALENDARIO</button>
+
+    <h1>¿PUEDES <span>DESCUBRIRLO?</span></h1>
+
+    <p class="description">
+      Una imagen misteriosa. Pon a prueba tu mente.
+      Elige tu dificultad y descubre qué se esconde.
+    </p>
+
+    <div class="preview">
+      <div class="pixel-question">?</div>
+      <p>UNA IMAGEN · DOS DIFICULTADES</p>
+    </div>
+
+    <!-- SELECCIÓN DE DIFICULTAD -->
+
+    <div class="modo-selector" aria-label="Tipo de partida">
+      <button id="elegirDiario" type="button" aria-pressed="true" onclick="elegirTipo('diario')">RETO DIARIO</button>
+      <button id="elegirPractica" type="button" aria-pressed="false" onclick="elegirTipo('practica')">PRÁCTICA</button>
+    </div>
+    <p id="estadoDiario" class="estado-diario" role="status"></p>
+    <button id="verDiario" class="boton-resultado-diario" hidden onclick="verResultadoDiario()">VER RESULTADO DIARIO</button>
+    <p id="avisoAlmacen" class="estado-diario" role="alert"></p>
+    <div class="difficulty-section">
+      <h2>ELIGE TU DIFICULTAD</h2>
+
+      <div class="difficulty-grid">
+
+        <div class="difficulty-card">
+          <h3>🟢 NORMAL</h3>
+          <p>
+            5 intentos<br>
+            2 pistas disponibles<br>
+            Imagen algo pixelada
+          </p>
+          <button id="jugarNormal" onclick="empezarJuego('normal')">
+            JUGAR NORMAL
+          </button>
+        </div>
+
+        <div class="difficulty-card hard">
+          <h3>🔴 DIFÍCIL</h3>
+          <p>
+            3 intentos<br>
+            Sin pistas<br>
+            Imagen muy pixelada
+          </p>
+          <button id="jugarDificil" onclick="empezarJuego('dificil')">
+            JUGAR DIFÍCIL
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="features">
+      <div><span>◆</span> Dos dificultades</div>
+      <div><span>◆</span> Imagen pixelada</div>
+      <div><span>◆</span> ¡Pon a prueba tu mente!</div>
+    </div>
+
+    <!-- ESTADÍSTICAS INDEPENDIENTES -->
+
+    <div class="stats-section">
+      <h2>📊 TUS ESTADÍSTICAS</h2>
+
+      <div class="stats-mode">
+        <h3>🟢 MODO NORMAL</h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span id="normalPartidas">0</span>
+            <p>PARTIDAS</p>
+          </div>
+          <div class="stat-card">
+            <span id="normalVictorias">0</span>
+            <p>VICTORIAS</p>
+          </div>
+          <div class="stat-card">
+            <span id="normalPorcentaje">0%</span>
+            <p>VICTORIAS %</p>
+          </div>
+          <div class="stat-card">
+            <span id="normalPromedio">0</span>
+            <p>MEDIA EN VICTORIAS</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-mode">
+        <h3>🔴 MODO DIFÍCIL</h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span id="dificilPartidas">0</span>
+            <p>PARTIDAS</p>
+          </div>
+          <div class="stat-card">
+            <span id="dificilVictorias">0</span>
+            <p>VICTORIAS</p>
+          </div>
+          <div class="stat-card">
+            <span id="dificilPorcentaje">0%</span>
+            <p>VICTORIAS %</p>
+          </div>
+          <div class="stat-card">
+            <span id="dificilPromedio">0</span>
+            <p>MEDIA DE INTENTOS</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RACHA DIARIA -->
+
+    <div class="streak-section">
+      <h2>🔥 TU RACHA</h2>
+
+      <div class="streak-card">
+        <div>
+          <span class="streak-number" id="rachaActual">0</span>
+          <p>RACHA ACTUAL</p>
+        </div>
+
+        <div>
+          <span class="streak-number" id="mejorRacha">0</span>
+          <p>MEJOR RACHA</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <footer>PIXEL DAILY © 2026</footer>
+</section>
+
+<section id="juego" class="screen">
+  <div class="game">
+
+    <button class="back-button" onclick="volverInicio()">
+      ← VOLVER AL INICIO
+    </button>
+
+    <h1>¿QUÉ SE ESCONDE?</h1>
+    <p class="game-intro">
+      Observa la imagen y descubre qué es.
+    </p>
+
+    <div id="modoActual" class="mode-label">
+      MODO NORMAL
+    </div>
+    <p id="avisoRonda" class="aviso-ronda" role="status" aria-live="polite"></p>
+
+    <div class="game-card">
+
+      <canvas id="lienzo" width="300" height="300" role="img" aria-label="Imagen misteriosa pixelada"></canvas>
+      <p id="cargaImagen" role="status"></p>
+
+      <p id="intentos">INTENTOS RESTANTES: 5</p>
+
+      <div class="attempts" id="puntos"></div>
+
+      <label for="respuesta" class="etiqueta-respuesta">Tu respuesta</label>
+      <input id="respuesta" type="text" autocomplete="off"
+        placeholder="Escribe tu respuesta..."
+        onkeydown="if(event.key==='Enter') comprobar()">
+
+      <button id="comprobar" class="check-button"
+        onclick="comprobar()">COMPROBAR</button>
+
+      <p id="mensaje" role="status" aria-live="polite"></p>
+
+      <button id="botonPista" class="check-button"
+        onclick="usarPista()">
+        💡 CONSEGUIR PISTA
+      </button>
+
+      <p id="textoPista"></p>
+
+      <div id="resultado" aria-live="polite">
+        <h2 id="tituloResultado"></h2>
+        <p id="textoResultado"></p>
+      </div>
+
+      <button id="siguienteReto" class="siguiente-reto" hidden
+        onclick="siguienteReto()">SIGUIENTE RETO →</button>
+
+      <button id="compartirResultado"
+        onclick="compartirResultado()">
+        📤 COMPARTIR RESULTADO
+      </button>
+
+      <p id="mensajeCompartir"></p>
+
+      <button id="volverJugar" onclick="volverInicio()">
+        VOLVER A JUGAR
+      </button>
+
+    </div>
+  </div>
+  <footer>PIXEL DAILY © 2026</footer>
+</section>
+
+<section id="coleccion" class="screen" aria-labelledby="tituloColeccion">
+  <div class="galeria">
+    <button class="back-button" type="button" onclick="cerrarColeccion()">← VOLVER AL JUEGO</button>
+    <div class="cabecera-coleccion">
+      <div class="eyebrow">✦ GALERÍA ✦</div>
+      <h1 id="tituloColeccion" tabindex="-1">MI <span>COLECCIÓN</span></h1>
+      <p id="cuentaColeccion" role="status"></p>
+      <progress id="progresoColeccion" max="100" value="0" aria-label="Progreso de la colección"></progress>
+      <div id="categoriasResumen" class="resumenes-coleccion"></div>
+    </div>
+    <div class="controles-coleccion">
+      <label>Mostrar
+        <select id="filtroColeccion" onchange="cambiarFiltrosColeccion()">
+          <option value="todas">Todas</option>
+          <option value="descubiertas">Descubiertas</option>
+          <option value="sin-descubrir">Sin descubrir</option>
+        </select>
+      </label>
+      <label>Categoría
+        <select id="categoriaColeccion" onchange="cambiarFiltrosColeccion()">
+          <option value="">Todas las categorías</option>
+        </select>
+      </label>
+      <label class="orden-coleccion"><input type="checkbox" id="ordenColeccion" onchange="cambiarFiltrosColeccion()"> Orden alfabético</label>
+    </div>
+    <p id="avisoColeccion" role="alert"></p>
+    <div id="rejillaColeccion"></div>
+    <nav id="paginacionColeccion" class="paginas-coleccion" aria-label="Páginas de la colección">
+      <button id="anteriorColeccion" type="button" onclick="cambiarPaginaColeccion(-1)">← Anterior</button>
+      <span id="paginasColeccion"></span>
+      <button id="siguienteColeccion" type="button" onclick="cambiarPaginaColeccion(1)">Siguiente →</button>
+    </nav>
+  </div>
+  <footer>PIXEL DAILY © 2026</footer>
+</section>
+
+<section id="calendario" class="screen" aria-labelledby="tituloCalendario">
+  <div class="calendario-contenido">
+    <button class="back-button" type="button" onclick="cerrarCalendario()">← VOLVER AL JUEGO</button>
+    <div class="cabecera-calendario">
+      <div class="eyebrow">✦ HISTORIAL ✦</div>
+      <h1 id="tituloCalendario" tabindex="-1">CALEN<span>DARIO</span></h1>
+      <p>Consulta tus retos diarios oficiales. Las fechas se muestran en UTC.</p>
+    </div>
+    <section class="panel-calendario" aria-labelledby="tituloResumenCalendario">
+      <h2 id="tituloResumenCalendario">RESUMEN HISTÓRICO</h2>
+      <div id="resumenCalendario" class="resumen-calendario"></div>
+      <p class="nota-calendario">Las cifras y rachas proceden de las estadísticas oficiales. La racha cuenta días completados.</p>
+    </section>
+    <section class="panel-calendario" aria-label="Calendario mensual">
+      <nav class="navegacion-calendario" aria-label="Meses">
+        <button id="mesAnterior" type="button" onclick="cambiarMesCalendario(-1)" aria-label="Mes anterior">←</button>
+        <h2 id="mesCalendario" aria-live="polite"></h2>
+        <button id="mesSiguiente" type="button" onclick="cambiarMesCalendario(1)" aria-label="Mes siguiente">→</button>
+      </nav>
+      <div class="dias-semana-calendario" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+      <div id="diasCalendario" class="dias-calendario"></div>
+      <div class="leyenda-calendario">
+        <span><i class="indicador ganado"></i> Victoria</span>
+        <span><i class="indicador perdido"></i> Derrota</span>
+        <span><i class="indicador sin-datos"></i> Sin registro</span>
+        <span><i class="indicador hoy"></i> Hoy</span>
+      </div>
+    </section>
+    <section id="fichaCalendario" class="panel-calendario ficha-calendario" aria-live="polite" aria-label="Ficha del día"></section>
+    <p id="avisoCalendario" class="nota-calendario" role="status"></p>
+  </div>
+  <footer>PIXEL DAILY © 2026</footer>
+</section>
+
+<dialog id="fichaColeccion" aria-labelledby="nombreFicha">
+  <div class="contenido-ficha">
+    <img id="imagenFicha" alt="">
+    <h2 id="nombreFicha"></h2>
+    <p id="categoriaFicha"></p>
+    <p id="fechaFicha"></p>
+    <button class="boton-coleccion" type="button" onclick="cerrarFichaColeccion()">CERRAR FICHA</button>
+  </div>
+</dialog>
+<div id="avisoDescubrimiento" class="aviso-descubrimiento" role="status" aria-live="polite"></div>
+
+<script src="js/catalogo-publicado.js"></script>
+<script src="js/acertijos.js"></script>
+<script src="js/estadisticas.js"></script>
+<script src="js/coleccion.js"></script>
+<script src="js/juego.js"></script>
+<script src="js/galeria.js"></script>
+<script src="js/calendario.js"></script>
+
+</body>
+</html>

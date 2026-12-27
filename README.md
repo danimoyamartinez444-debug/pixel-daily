@@ -1,1 +1,60 @@
-# pixel-daily
+# PIXEL DAILY
+
+Abre index.html en un navegador moderno o sirve la carpeta con un servidor HTTP estático. pixel.html redirige al juego principal.
+
+## Catálogo
+
+Los lotes originales están en images/catalogo. js/catalogo-publicado.js conserva los registros y las versiones publicadas. El gato original se conserva para recuperar partidas anteriores al 26 de diciembre de 2026.
+
+Para añadir un lote, prepara su catalogo.json con id único permanente, imagen relativa a la raíz, categoria, respuestas (primera principal), dos pistas y dificultad. Conserva los SVG publicados. Ejecuta desde la raíz, usando una fecha UTC posterior a la última versión:
+
+    node scripts/publicar-catalogo.js AAAA-MM-DD images/catalogo/lote-003/catalogo.json
+
+El script añade registros y una versión con los IDs anteriores y nuevos. Revisa y guarda el archivo generado. No edites versiones ni registros publicados. Para corregir un registro publicado, utiliza un ID nuevo y prepara una nueva versión de forma explícita.
+
+## Calendario
+
+La fecha cambia a las 00:00 UTC. Cada versión entra en vigor en su fecha desde. Una mezcla determinista de sus IDs establece el orden y se recorre en ciclos completos. Las versiones anteriores conservan sus listas y fechas. Las partidas guardadas recuperan el ID original. Práctica elige al azar entre los retos disponibles salvo el diario.
+
+## Datos
+
+Se conservan las claves antiguas y su respaldo pixelDailyLegacyBackupV2. El estado oficial permanece en pixelDailyOfficialV2. Práctica no escribe estadísticas. La racha existente cuenta días completados, incluidos los perdidos.
+
+## Continuación
+
+Al terminar cualquier ronda, «Siguiente reto» abre una práctica con la misma dificultad. La selección aleatoria usa cada imagen del catálogo vigente una vez por ciclo y evita repetir la última al comenzar el siguiente si hay alternativas. Los intentos y las pistas empiezan de cero.
+
+La práctica activa y las imágenes usadas se guardan en sessionStorage, por pestaña, y se recuperan al recargar. Cerrar la sesión de la pestaña puede borrar estos datos. El diario y sus estadísticas siguen guardados por separado en localStorage.
+
+## Mi colección
+
+El botón «Mi colección» abre la galería desde el inicio. Cada acierto en el diario, la práctica o una ronda adicional descubre el ID del reto, en normal y difícil. Perder, ver una imagen o usar una pista no la descubre. Los aciertos repetidos conservan la fecha original y no generan otra notificación. La colección comienza vacía al instalar esta función y no importa resultados anteriores.
+
+La galería calcula el progreso y las categorías a partir de los registros publicados. Los filtros y el orden alfabético funcionan sin recargar. Las tarjetas bloqueadas muestran un patrón genérico sin cargar su SVG ni mostrar respuestas o pistas. Las descubiertas abren una ficha con la fecha UTC del primer acierto. La paginación limita las tarjetas visibles y las imágenes se cargan de forma diferida.
+
+La clave de localStorage es `pixelDailyCollectionV1`. Su estructura es
+
+    { "version": 1, "descubrimientos": { "id-permanente": "2026-12-27T12:00:00.000Z" } }
+
+Los IDs se conservan al publicar nuevos lotes. La colección es independiente de las claves oficiales y de la racha. Si hay entradas dañadas se conservan las válidas. Antes de guardar una reparación se copia el contenido original en `pixelDailyCollectionRecoveryV1`. Si ya existe esa copia o se encuentra una versión desconocida, se evita sobrescribir los datos. Si el navegador impide guardar, se muestra un aviso.
+
+## Calendario histórico
+
+«Calendario» muestra los días UTC y las fichas de partidas oficiales terminadas.
+Lee los registros de `pixelDailyOfficialV2.diarios` y el resumen oficial de la
+misma clave. No crea ni modifica registros. Las estadísticas importadas de
+versiones antiguas pueden incluir partidas sin detalle diario recuperable.
+Las partidas en curso, la práctica y las rondas adicionales no aparecen.
+El juego actual no registra el tiempo de resolución.
+
+## Pruebas
+
+    node tests/pruebas.js
+    node tests/navegador.js
+    node tests/galeria-navegador.js
+    node tests/calendario.js
+    node tests/calendario-navegador.js
+
+La segunda prueba necesita Chrome instalado en la ruta indicada en tests/navegador.js. Comprueba victorias, derrotas, continuación, recarga y vista móvil. Guarda capturas en tests. El servidor de prueba escucha solo en la dirección local.
+
+La tercera prueba utiliza Microsoft Edge en modo sin interfaz. Se puede indicar su ruta con `EDGE_PATH`. Comprueba la galería, el desbloqueo, la recarga, la ficha y las vistas de escritorio y móvil. Guarda capturas en tests.

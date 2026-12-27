@@ -1,0 +1,283 @@
+[
+  {
+    "id": "pez",
+    "imagen": "images/catalogo/lote-001/animales/pez.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "pez",
+      "pez de colores",
+      "pez naranja"
+    ],
+    "pistas": [
+      "Respira mediante branquias.",
+      "Tiene aletas y vive bajo el agua."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "tortuga",
+    "imagen": "images/catalogo/lote-001/animales/tortuga.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "tortuga",
+      "tortuga terrestre"
+    ],
+    "pistas": [
+      "Lleva un caparazón protector.",
+      "Es un reptil que se mueve despacio en tierra."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "buho",
+    "imagen": "images/catalogo/lote-001/animales/buho.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "búho",
+      "buho"
+    ],
+    "pistas": [
+      "Es un ave de hábitos nocturnos.",
+      "Sus grandes ojos miran hacia delante."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "zorro",
+    "imagen": "images/catalogo/lote-001/animales/zorro.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "zorro",
+      "zorro rojo"
+    ],
+    "pistas": [
+      "Su cola es larga y muy tupida.",
+      "Tiene orejas triangulares y hocico fino."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "elefante",
+    "imagen": "images/catalogo/lote-001/animales/elefante.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "elefante",
+      "elefante gris"
+    ],
+    "pistas": [
+      "Usa su trompa para recoger agua y comida.",
+      "Tiene orejas grandes y puede tener colmillos."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "pinguino",
+    "imagen": "images/catalogo/lote-001/animales/pinguino.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "pingüino",
+      "pinguino"
+    ],
+    "pistas": [
+      "Es un ave que no vuela.",
+      "Nada muy bien y muchas especies viven en regiones frías."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "mariposa",
+    "imagen": "images/catalogo/lote-001/animales/mariposa.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "mariposa",
+      "mariposa naranja"
+    ],
+    "pistas": [
+      "Sus alas suelen mostrar dibujos simétricos.",
+      "Pasa por una etapa de oruga."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "caracol",
+    "imagen": "images/catalogo/lote-001/animales/caracol.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "caracol",
+      "caracol de tierra"
+    ],
+    "pistas": [
+      "Se desplaza lentamente sobre un pie muscular.",
+      "Su concha tiene una espiral."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "rana",
+    "imagen": "images/catalogo/lote-001/animales/rana.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "rana",
+      "rana verde"
+    ],
+    "pistas": [
+      "Su piel suele ser húmeda.",
+      "Tiene patas traseras largas para saltar."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "ballena",
+    "imagen": "images/catalogo/lote-001/animales/ballena.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "ballena",
+      "ballena azul"
+    ],
+    "pistas": [
+      "Es un mamífero que vive en el océano.",
+      "Sale a la superficie para respirar."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "leon",
+    "imagen": "images/catalogo/lote-001/animales/leon.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "león",
+      "leon"
+    ],
+    "pistas": [
+      "El macho suele tener una gran melena.",
+      "Es un felino grande que ruge."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "panda",
+    "imagen": "images/catalogo/lote-001/animales/panda.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "panda",
+      "oso panda"
+    ],
+    "pistas": [
+      "Tiene manchas negras alrededor de los ojos.",
+      "Se alimenta principalmente de bambú."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "cocodrilo",
+    "imagen": "images/catalogo/lote-001/animales/cocodrilo.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "cocodrilo",
+      "cocodrilo verde"
+    ],
+    "pistas": [
+      "Tiene una mandíbula larga con muchos dientes.",
+      "Pasa parte del tiempo en el agua."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "pulpo",
+    "imagen": "images/catalogo/lote-001/animales/pulpo.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "pulpo",
+      "pulpo rosado"
+    ],
+    "pistas": [
+      "Tiene ocho brazos con ventosas.",
+      "Puede cambiar de color para camuflarse."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "abeja",
+    "imagen": "images/catalogo/lote-001/animales/abeja.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "abeja",
+      "abeja melífera"
+    ],
+    "pistas": [
+      "Recolecta néctar y polen.",
+      "Su cuerpo tiene franjas oscuras y amarillas."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "delfin",
+    "imagen": "images/catalogo/lote-001/animales/delfin.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "delfín",
+      "delfin"
+    ],
+    "pistas": [
+      "Es un mamífero marino muy ágil.",
+      "Tiene un hocico alargado y respira aire."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "ciervo",
+    "imagen": "images/catalogo/lote-001/animales/ciervo.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "ciervo",
+      "venado"
+    ],
+    "pistas": [
+      "Los machos de muchas especies tienen astas.",
+      "Es un mamífero herbívoro de patas largas."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "koala",
+    "imagen": "images/catalogo/lote-001/animales/koala.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "koala",
+      "oso koala"
+    ],
+    "pistas": [
+      "Es un marsupial australiano.",
+      "Suele alimentarse de hojas de eucalipto."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "pato",
+    "imagen": "images/catalogo/lote-001/animales/pato.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "pato",
+      "pato verde"
+    ],
+    "pistas": [
+      "Tiene patas palmeadas para nadar.",
+      "Su pico es ancho y suele ser anaranjado."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "erizo",
+    "imagen": "images/catalogo/lote-001/animales/erizo.svg",
+    "categoria": "animales",
+    "respuestas": [
+      "erizo",
+      "erizo terrestre"
+    ],
+    "pistas": [
+      "Tiene el dorso cubierto de púas.",
+      "Puede enrollarse para protegerse."
+    ],
+    "dificultad": "facil"
+  }
+]

@@ -1,0 +1,285 @@
+[
+  {
+    "id": "manzana",
+    "imagen": "images/catalogo/lote-002/comida/manzana.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "manzana",
+      "manzana roja"
+    ],
+    "pistas": [
+      "Crece en árboles de clima templado.",
+      "Suele tener semillas en un centro duro."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "platano",
+    "imagen": "images/catalogo/lote-002/comida/platano.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "plátano",
+      "banana",
+      "platano"
+    ],
+    "pistas": [
+      "Crece en racimos en plantas tropicales.",
+      "Su piel suele volverse amarilla al madurar."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "uvas",
+    "imagen": "images/catalogo/lote-002/comida/uvas.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "uvas",
+      "racimo de uvas"
+    ],
+    "pistas": [
+      "Suelen crecer agrupadas en una vid.",
+      "Con ellas se puede preparar pasas."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "pina",
+    "imagen": "images/catalogo/lote-002/comida/pina.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "piña",
+      "pina tropical"
+    ],
+    "pistas": [
+      "Tiene una corona de hojas rígidas.",
+      "Su exterior presenta una piel gruesa con ojos."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "sandia",
+    "imagen": "images/catalogo/lote-002/comida/sandia.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "sandía",
+      "sandia"
+    ],
+    "pistas": [
+      "Tiene mucha agua en su pulpa.",
+      "Su interior suele ser rojo y contiene semillas oscuras."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "zanahoria",
+    "imagen": "images/catalogo/lote-002/comida/zanahoria.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "zanahoria",
+      "zanahoria naranja"
+    ],
+    "pistas": [
+      "Crece bajo tierra.",
+      "Su raíz suele ser naranja y alargada."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "brocoli",
+    "imagen": "images/catalogo/lote-002/comida/brocoli.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "brócoli",
+      "brocoli"
+    ],
+    "pistas": [
+      "Se come principalmente su parte superior antes de florecer.",
+      "Tiene un tallo grueso y ramificaciones verdes."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "berenjena",
+    "imagen": "images/catalogo/lote-002/comida/berenjena.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "berenjena",
+      "berenjena morada"
+    ],
+    "pistas": [
+      "Pertenece a la familia de las solanáceas.",
+      "A menudo tiene piel morada brillante."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "maiz",
+    "imagen": "images/catalogo/lote-002/comida/maiz.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "maíz",
+      "maiz",
+      "mazorca de maíz"
+    ],
+    "pistas": [
+      "Sus granos crecen alineados en una mazorca.",
+      "Las hojas exteriores envuelven los granos."
+    ],
+    "dificultad": "media"
+  },
+  {
+    "id": "champinon",
+    "imagen": "images/catalogo/lote-002/comida/champinon.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "champiñón",
+      "champinon",
+      "seta de champiñón"
+    ],
+    "pistas": [
+      "Crece como parte de un hongo.",
+      "Tiene un sombrero redondeado y un pie claro."
+    ],
+    "dificultad": "media"
+  },
+  {
+    "id": "dona",
+    "imagen": "images/catalogo/lote-002/comida/dona.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "dona",
+      "rosquilla glaseada"
+    ],
+    "pistas": [
+      "Se fríe y suele llevar glaseado.",
+      "Su forma clásica tiene un agujero central."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "tarta",
+    "imagen": "images/catalogo/lote-002/comida/tarta.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "tarta",
+      "pastel en porción"
+    ],
+    "pistas": [
+      "Suele servirse en porciones en celebraciones.",
+      "Esta porción tiene capas de bizcocho y crema."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "helado",
+    "imagen": "images/catalogo/lote-002/comida/helado.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "helado",
+      "helado en cono"
+    ],
+    "pistas": [
+      "Se sirve frío y se derrite con el calor.",
+      "Aquí se sostiene en un cono comestible."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "galleta",
+    "imagen": "images/catalogo/lote-002/comida/galleta.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "galleta",
+      "galleta con chispas"
+    ],
+    "pistas": [
+      "Se hornea y suele ser crujiente.",
+      "Tiene trocitos oscuros de chocolate en la masa."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "chocolate",
+    "imagen": "images/catalogo/lote-002/comida/chocolate.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "chocolate",
+      "tableta de chocolate"
+    ],
+    "pistas": [
+      "Se elabora a partir del cacao.",
+      "Esta tableta está dividida en pequeños cuadrados."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "pizza",
+    "imagen": "images/catalogo/lote-002/comida/pizza.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "pizza",
+      "porción de pizza"
+    ],
+    "pistas": [
+      "Suele llevar queso fundido sobre una masa.",
+      "Esta porción tiene forma triangular."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "hamburguesa",
+    "imagen": "images/catalogo/lote-002/comida/hamburguesa.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "hamburguesa",
+      "hamburguesa de carne"
+    ],
+    "pistas": [
+      "Se sirve entre dos mitades de pan.",
+      "En el centro suele llevar una pieza de carne picada."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "sushi",
+    "imagen": "images/catalogo/lote-002/comida/sushi.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "sushi",
+      "sushi maki"
+    ],
+    "pistas": [
+      "Es una preparación japonesa con arroz avinagrado.",
+      "Esta versión lleva una lámina oscura de alga alrededor."
+    ],
+    "dificultad": "media"
+  },
+  {
+    "id": "taco",
+    "imagen": "images/catalogo/lote-002/comida/taco.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "taco",
+      "taco mexicano"
+    ],
+    "pistas": [
+      "Se come dentro de una tortilla doblada.",
+      "Puede llevar carne, verduras y salsa."
+    ],
+    "dificultad": "facil"
+  },
+  {
+    "id": "espaguetis",
+    "imagen": "images/catalogo/lote-002/comida/espaguetis.svg",
+    "categoria": "comida",
+    "respuestas": [
+      "espaguetis",
+      "espagueti con tomate"
+    ],
+    "pistas": [
+      "Es una pasta larga y fina.",
+      "Aquí se sirve en un plato con salsa de tomate."
+    ],
+    "dificultad": "media"
+  }
+]
