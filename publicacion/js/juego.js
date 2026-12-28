@@ -156,7 +156,7 @@ const configuracion = {
 };
 // Todas las vistas comparten el mismo documento y el estado de la partida.
 function mostrarPantalla(id) {
-  for (const vista of ["inicio", "seleccion", "juego", "coleccion", "calendario", "estadisticas", "reglas"]) {
+  for (const vista of ["inicio", "seleccion", "juego", "coleccion", "kanto", "calendario", "estadisticas", "reglas"]) {
     elemento(vista).classList.remove("active");
   }
   elemento(id).classList.add("active");
@@ -164,10 +164,11 @@ function mostrarPantalla(id) {
 }
 
 function irASeccion(id) {
-  if (!["inicio", "seleccion", "coleccion", "calendario", "estadisticas", "reglas"].includes(id)) return;
+  if (!["inicio", "seleccion", "coleccion", "kanto", "calendario", "estadisticas", "reglas"].includes(id)) return;
   if (elemento("juego").classList.contains("active")) volverInicio();
   if (id === "coleccion") return abrirColeccion();
   if (id === "calendario") return abrirCalendario();
+  if (id === "kanto") return abrirKanto();
   if (id === "inicio" || id === "estadisticas" || id === "seleccion") actualizarInicio();
   mostrarPantalla(id);
   const titulo = { inicio: "tituloInicio", seleccion: "tituloSeleccion", estadisticas: "tituloEstadisticas", reglas: "tituloReglas" }[id];

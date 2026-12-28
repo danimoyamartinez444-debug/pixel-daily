@@ -2,7 +2,7 @@
 (() => {
   const rutas = {
     inicio: "inicio", seleccion: "jugar", juego: "partida",
-    coleccion: "coleccion", calendario: "calendario",
+    coleccion: "coleccion", kanto: "pokedex-kanto", calendario: "calendario",
     estadisticas: "estadisticas", reglas: "como-jugar"
   };
   let aplicando = false;

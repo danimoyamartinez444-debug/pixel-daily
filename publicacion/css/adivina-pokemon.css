@@ -1,0 +1,98 @@
+.boton-adivina {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--mint);
+  border-radius: 6px;
+  padding: 13px 18px;
+  color: #07162a;
+  background: var(--mint);
+  font: 800 15px var(--display);
+  cursor: pointer;
+}
+.boton-adivina:hover { background: #92ffe9; }
+#adivinaPokemon {
+  width: min(850px, 94vw);
+  max-width: 94vw;
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid #318b91;
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--night);
+  box-shadow: 0 20px 70px #0008;
+}
+#adivinaPokemon::backdrop { background: #030918cc; }
+.adivina-contenido { padding: clamp(18px, 4vw, 36px); }
+.adivina-contenido .eyebrow { display: table; margin-top: 20px; }
+.adivina-contenido h2 {
+  font: 900 clamp(28px, 5vw, 48px)/1 var(--display);
+  letter-spacing: -.06em;
+  margin: 12px 0;
+}
+.adivina-contenido h2 span, .adivina-estadisticas strong { color: var(--mint); }
+.adivina-contenido > p, #intentosAdivina { color: var(--muted); }
+.adivina-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px;
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  align-items: center;
+}
+.adivina-pantalla {
+  display: grid;
+  place-items: center;
+  border: 1px solid #318b91;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at center, #20455a, #0b192e 75%);
+  overflow: hidden;
+}
+.adivina-pantalla canvas { width: 100%; max-width: 256px; height: auto; image-rendering: pixelated; }
+.adivina-pantalla.victoria { animation: victoria-pokemon .75s ease-out; }
+@keyframes victoria-pokemon {
+  0% { box-shadow: inset 0 0 0 0 var(--mint); transform: scale(.96); }
+  45% { box-shadow: inset 0 0 30px 8px #55f0d288; transform: scale(1.02); }
+  100% { box-shadow: inset 0 0 0 0 transparent; transform: scale(1); }
+}
+.pista-adivina { color: var(--mint); font-weight: 700; }
+#formAdivina { display: grid; gap: 10px; }
+#formAdivina[hidden], #siguienteAdivina[hidden] { display: none; }
+#respuestaAdivina {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--night);
+  font: inherit;
+}
+#mensajeAdivina { min-height: 1.4em; color: var(--mint); }
+.adivina-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.adivina-estadisticas div {
+  display: grid;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  text-align: center;
+}
+.adivina-estadisticas strong { font: 800 23px var(--display); }
+.adivina-estadisticas span { color: var(--muted); font-size: 12px; }
+@media (max-width: 600px) {
+  .adivina-panel { grid-template-columns: 1fr; gap: 8px; padding: 12px; }
+  .adivina-pantalla canvas { max-width: 180px; }
+  .adivina-estadisticas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adivina-pantalla.victoria { animation: none; }
+}

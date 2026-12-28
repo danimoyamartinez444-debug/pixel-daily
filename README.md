@@ -34,6 +34,12 @@ Al terminar cualquier ronda, «Siguiente reto» abre una práctica con la misma 
 
 La práctica activa y las imágenes usadas se guardan en sessionStorage, por pestaña, y se recuperan al recargar. Cerrar la sesión de la pestaña puede borrar estos datos. El diario y sus estadísticas siguen guardados por separado en localStorage.
 
+## Pokédex Kanto
+
+La sección **POKÉDEX KANTO** está disponible desde la portada y la navegación, en la ruta `#pokedex-kanto`. Incluye los 151 registros con ilustraciones SVG, búsqueda, filtros por tipo y estado y fichas individuales. Marca manualmente los Pokémon conseguidos desde sus fichas. El progreso se guarda en `pixelDailyKantoV1`, separado de las estadísticas y de Mi colección.
+
+Los recursos y generadores de los ocho lotes están en `pokedex/`. Ejecuta `node pokedex/comprobar.cjs` para validar el catálogo y los SVG. Consulta `pokedex/README.md` para más detalles.
+
 ## Mi colección
 
 El botón «Mi colección» abre la galería desde el inicio. Cada acierto en el diario, la práctica o una ronda adicional descubre el ID del reto, en normal y difícil. Perder, ver una imagen o usar una pista no la descubre. Los aciertos repetidos conservan la fecha original y no generan otra notificación. La colección comienza vacía al instalar esta función y no importa resultados anteriores.

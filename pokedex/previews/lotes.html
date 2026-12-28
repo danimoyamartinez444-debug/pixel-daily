@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ilustraciones por lote · PIXEL DAILY</title>
+  <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="barra"><span class="marca">PIXEL DAILY</span><span class="etiqueta">KANTO</span></header>
+<main>
+  <h1>Ilustraciones por lote</h1>
+  <p><a href="../../index.html#pokedex-kanto" style="color:var(--mint)">Abrir Pokédex integrada</a></p>
+  <label>Lote <select id="lote"></select></label>
+  <p id="rango" role="status"></p>
+  <div class="grid" id="dibujos"></div>
+</main>
+<script src="../data/catalogo.js"></script>
+<script>
+const selector = document.getElementById('lote');
+const pad = n => String(n).padStart(3,'0');
+for (let i=0;i<8;i++) {
+  const option=document.createElement('option');
+  option.value=i; option.textContent='Lote '+pad(i+1); selector.append(option);
+}
+function mostrar() {
+  const desde=Number(selector.value)*20, hasta=Math.min(desde+20,151);
+  const grid=document.getElementById('dibujos'); grid.replaceChildren();
+  document.getElementById('rango').textContent=pad(desde+1)+'–'+pad(hasta);
+  for (const p of POKEDEX.slice(desde,hasta)) {
+    const card=document.createElement('article'); card.className='ficha';
+    const img=document.createElement('img'); img.src='../assets/'+p.ilustracion; img.alt=p.nombre;
+    const label=document.createElement('span'); label.className='nombre'; label.textContent='#'+pad(p.numero)+' '+p.nombre;
+    card.append(img,label); grid.append(card);
+  }
+}
+selector.addEventListener('change',mostrar); mostrar();
+</script>
+</body>
+</html>

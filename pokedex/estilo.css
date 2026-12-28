@@ -1,0 +1,22 @@
+:root{color-scheme:dark;--night:#080e22;--panel:#111e38;--line:#26476a;--mint:#55f0d2;--text:#edf5ff;--muted:#a7bbd5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font-family:Segoe UI,Arial,sans-serif;min-height:100vh;background-image:linear-gradient(#14243c55 1px,transparent 1px),linear-gradient(90deg,#14243c55 1px,transparent 1px);background-size:32px 32px}
+.barra,footer{padding:20px max(5%,calc((100% - 1200px)/2));background:#0a1329;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.marca,h1,.eyebrow,.etiqueta,strong,.numero{font-family:Consolas,"Courier New",monospace}
+.marca{font-size:24px;font-weight:900;color:var(--mint)}.etiqueta,.eyebrow{font-size:12px;letter-spacing:.13em;color:var(--mint)}
+main{max-width:1320px;margin:auto;padding:32px 5% 64px}
+.cabecera h1{font-size:clamp(34px,6vw,68px);margin:8px 0;letter-spacing:-.06em}
+.cabecera p,.progreso span,small,#resultado{color:var(--muted)}
+.progreso{border:1px solid var(--line);background:var(--panel);padding:20px;margin:26px 0;border-radius:8px;display:flex;flex-wrap:wrap;gap:12px 30px}
+strong{color:var(--mint);font-size:22px}progress{width:100%;height:12px;accent-color:var(--mint)}small{width:100%}
+.controles{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
+input,select,button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:10px}
+button{cursor:pointer}button:hover,button:focus-visible,input:focus-visible,select:focus-visible{border-color:var(--mint);outline-color:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
+.ficha{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.ficha.activa{border-color:var(--mint)}.ficha img,.sin-arte{width:100%;max-width:128px;aspect-ratio:1;image-rendering:pixelated}
+.sin-arte{display:grid;place-items:center;color:#6486a5;font:32px Consolas,monospace;background:repeating-conic-gradient(#172b47 0% 25%,#14243e 0% 50%) 0 0/16px 16px;border-radius:5px}
+.numero{color:var(--mint);font-size:13px}.nombre{font-weight:700}.tipo,.estado{font-size:11px;color:var(--muted)}.ficha button{font-size:12px;padding:6px 9px;margin-top:5px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:480px){main{padding:20px 4% 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.controles label{flex:1;min-width:120px}.controles input,.controles select{width:100%}.barra{padding:14px}.etiqueta{font-size:10px}}

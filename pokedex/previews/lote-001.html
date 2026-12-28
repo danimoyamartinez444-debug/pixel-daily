@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lote 001 · PIXEL DAILY</title><link rel="stylesheet" href="../estilo.css"></head>
+<body>
+<header class="barra"><span class="marca">PIXEL DAILY</span></header>
+<main><h1>Ilustraciones 001–020</h1><p><a href="../index.html" style="color:var(--mint)">Abrir colección interactiva</a></p><div class="grid" id="lote"></div></main>
+<script src="../data/catalogo.js"></script>
+<script>
+for (const p of POKEDEX.slice(0,20)) {
+  const card = document.createElement('article'); card.className = 'ficha';
+  const img = document.createElement('img'); img.src = '../assets/' + p.ilustracion; img.alt = p.nombre;
+  const label = document.createElement('span'); label.className = 'nombre'; label.textContent = '#' + String(p.numero).padStart(3,'0') + ' ' + p.nombre;
+  card.append(img,label); document.getElementById('lote').append(card);
+}
+</script>
+</body></html>

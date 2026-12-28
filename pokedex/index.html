@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex Kanto · PIXEL DAILY</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="data/catalogo.js"></script>
+  <script defer src="vista.js"></script>
+</head>
+<body>
+  <header class="barra"><span class="marca">PIXEL DAILY</span><span class="etiqueta">ARCHIVO / 01</span></header>
+  <main>
+    <section class="cabecera">
+      <p class="eyebrow">REGIÓN KANTO · GENERACIÓN I</p>
+      <h1>Pokédex Kanto</h1>
+      <p>Explora los 151 registros de la colección especial.</p>
+    </section>
+    <section class="progreso" aria-label="Progreso de la colección de prueba">
+      <div><strong id="cuenta">0 / 151</strong><span> conseguidos</span></div>
+      <div><strong id="pendientes">151</strong><span> pendientes</span></div>
+      <progress id="barra" max="151" value="0" aria-label="Pokémon conseguidos"></progress>
+      <small>Modo de prueba local · Los cambios no afectan al juego.</small>
+    </section>
+    <section aria-label="Catálogo">
+      <div class="controles">
+        <label>Buscar <input id="buscar" type="search" placeholder="Nombre o número"></label>
+        <label>Estado <select id="filtro"><option value="todos">Todos</option><option value="si">Conseguidos</option><option value="no">Pendientes</option></select></label>
+      <label>Ilustración <select id="arte"><option value="todos">Todas</option><option value="si">Disponible</option><option value="no">En preparación</option></select></label>
+        <button id="reiniciar" type="button">Restaurar prueba</button>
+      </div>
+      <p id="resultado" role="status"></p>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+  <footer>PIXEL DAILY · Colección de prueba independiente</footer>
+</body>
+</html>

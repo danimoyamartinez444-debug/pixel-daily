@@ -8,6 +8,8 @@
 
 <link rel="stylesheet" href="css/estilos.css">
 <link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/pokedex-kanto.css">
+<link rel="stylesheet" href="css/adivina-pokemon.css">
 </head>
 
 <body>
@@ -18,6 +20,7 @@
 <header>
   <button class="logo" type="button" onclick="irASeccion('inicio')">PIXEL <span>DAILY</span></button>
   <div class="header-tag">RETO DIARIO</div>
+  <nav class="nav-kanto" aria-label="Navegación principal"><a href="#pokedex-kanto">POKÉDEX KANTO</a></nav>
 </header>
 
 <main id="contenido" tabindex="-1">
@@ -28,7 +31,10 @@
         <div class="eyebrow"><span class="live-dot"></span> RETO DIARIO · PIXEL ART</div>
         <h1 id="tituloInicio" tabindex="-1">PIXEL <span>DAILY</span></h1>
         <p class="hero-subtitle">¿Serás capaz de descubrir la imagen oculta? Cada día, un nuevo reto</p>
-        <button class="play-button" type="button" onclick="irASeccion('seleccion')"><span aria-hidden="true">▶</span> JUGAR AHORA</button>
+        <div class="acciones-portada">
+          <button class="play-button" type="button" onclick="irASeccion('seleccion')"><span aria-hidden="true">▶</span> JUGAR AHORA</button>
+          <a class="enlace-kanto-portada" href="#pokedex-kanto">◈ POKÉDEX KANTO</a>
+        </div>
         <p class="hero-meta">RETO DIARIO UTC <span>◆</span> PRÁCTICA ILIMITADA</p>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -40,6 +46,7 @@
     <section class="explorar" aria-labelledby="tituloExplorar">
       <div class="section-heading"><span class="eyebrow">EXPLORAR</span><h2 id="tituloExplorar">Tu centro de juego</h2></div>
       <div class="accesos">
+        <button id="abrirKanto" class="acceso acceso-kanto" type="button" onclick="irASeccion('kanto')"><span class="access-icon" aria-hidden="true">◈</span><strong>POKÉDEX KANTO</strong><small>Explora los 151 Pokémon</small><span class="access-arrow" aria-hidden="true">↗</span></button>
         <button class="acceso" onclick="irASeccion('reglas')"><span class="access-icon" aria-hidden="true">?</span><strong>Cómo jugar</strong><small>Conoce las reglas</small><span class="access-arrow" aria-hidden="true">↗</span></button>
         <button id="abrirColeccion" class="acceso" onclick="abrirColeccion()"><span class="access-icon" aria-hidden="true">▦</span><strong>Mi colección</strong><small>Revisa tus hallazgos</small><span class="access-arrow" aria-hidden="true">↗</span></button>
         <button id="abrirCalendario" class="acceso" onclick="abrirCalendario()"><span class="access-icon" aria-hidden="true">▣</span><strong>Calendario</strong><small>Consulta tus días</small><span class="access-arrow" aria-hidden="true">↗</span></button>
@@ -260,6 +267,63 @@
   </div>
 </section>
 
+<section id="kanto" class="screen" aria-labelledby="tituloKanto">
+  <div class="kanto-contenido">
+    <button class="back-button" type="button" onclick="irASeccion('inicio')">← VOLVER AL INICIO</button>
+    <div class="cabecera-kanto">
+      <div class="eyebrow">✦ REGIÓN KANTO · GENERACIÓN I ✦</div>
+      <h1 id="tituloKanto" tabindex="-1">POKÉDEX <span>KANTO</span></h1>
+      <p>Explora los 151 Pokémon y registra los que has conseguido.</p>
+      <button id="abrirAdivinaPokemon" class="boton-adivina" type="button">▶ JUGAR A POKÉMON</button>
+    </div>
+    <div class="progreso-kanto">
+      <div><strong id="cuentaKanto">0 / 151</strong> conseguidos</div>
+      <div id="pendientesKanto"></div>
+      <progress id="progresoKanto" max="151" value="0" aria-label="Progreso de la Pokédex Kanto"></progress>
+      <small>Tu progreso se guarda en este navegador, de forma independiente.</small>
+    </div>
+    <div class="controles-kanto">
+      <label>Buscar por nombre o número <input id="buscarKanto" type="search" placeholder="Ej. Bulbasaur o 001"></label>
+      <label>Tipo <select id="tipoKanto"><option value="">Todos los tipos</option></select></label>
+      <label>Estado <select id="estadoKanto"><option value="todos">Todos</option><option value="si">Conseguidos</option><option value="no">Pendientes</option></select></label>
+    </div>
+    <p id="resultadoKanto" role="status"></p>
+    <p id="avisoKanto" role="status"></p>
+    <div id="rejillaKanto" class="rejilla-kanto"></div>
+  </div>
+</section>
+<dialog id="adivinaPokemon" aria-labelledby="tituloAdivina">
+  <div class="adivina-contenido">
+    <button id="volverAdivina" class="back-button" type="button">← VOLVER A LA POKÉDEX</button>
+    <div class="eyebrow">✦ KANTO · 151 POKÉMON ✦</div>
+    <h2 id="tituloAdivina">ADIVINA EL <span>POKÉMON</span></h2>
+    <p>Identifica la ilustración antes de agotar los cinco intentos.</p>
+    <div class="adivina-panel">
+      <div class="adivina-pantalla" id="pantallaAdivina">
+        <canvas id="imagenAdivina" width="256" height="256" role="img" aria-label="Pokémon pixelado por descubrir"></canvas>
+      </div>
+      <div class="adivina-controles">
+        <p id="pistaAdivina" class="pista-adivina"></p>
+        <p id="intentosAdivina"></p>
+        <form id="formAdivina">
+          <label for="respuestaAdivina">Nombre del Pokémon</label>
+          <input id="respuestaAdivina" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" required placeholder="Escribe tu respuesta">
+          <button class="boton-adivina" type="submit">COMPROBAR</button>
+        </form>
+        <p id="mensajeAdivina" role="status" aria-live="polite"></p>
+        <button id="siguienteAdivina" class="boton-adivina" type="button" hidden>SIGUIENTE POKÉMON →</button>
+      </div>
+    </div>
+    <h3>Estadísticas del juego</h3>
+    <div class="adivina-estadisticas" aria-live="polite">
+      <div><strong id="aciertosAdivina">0</strong><span>Acertados</span></div>
+      <div><strong id="jugadasAdivina">0</strong><span>Partidas jugadas</span></div>
+      <div><strong id="porcentajeAdivina">0 %</strong><span>Porcentaje</span></div>
+      <div><strong id="rachaAdivina">0</strong><span>Mejor racha</span></div>
+    </div>
+    <p id="guardadoAdivina" role="status"></p>
+  </div>
+</dialog>
 <section id="coleccion" class="screen" aria-labelledby="tituloColeccion">
   <div class="galeria">
     <button class="back-button" type="button" onclick="cerrarColeccion()">← VOLVER AL INICIO</button>
@@ -330,6 +394,14 @@
 
 </main>
 <footer>PIXEL DAILY © 2026</footer>
+<dialog id="fichaKanto" aria-labelledby="nombreKanto">
+  <div class="ficha-kanto-detalle">
+    <button id="cerrarFichaKanto" type="button" aria-label="Cerrar ficha">✕</button>
+    <img id="imagenKanto" alt="">
+    <p id="numeroKanto"></p><h2 id="nombreKanto"></h2><p id="tiposKanto"></p>
+    <button id="marcarKanto" type="button"></button>
+  </div>
+</dialog>
 <dialog id="fichaColeccion" aria-labelledby="nombreFicha">
   <div class="contenido-ficha">
     <img id="imagenFicha" alt="">
@@ -348,6 +420,9 @@
 <script src="js/juego.js"></script>
 <script src="js/galeria.js"></script>
 <script src="js/calendario.js"></script>
+<script src="pokedex/data/catalogo.js"></script>
+<script src="js/pokedex-kanto.js"></script>
+<script src="js/adivina-pokemon.js"></script>
 <script src="js/navegacion.js"></script>
 
 </body>
